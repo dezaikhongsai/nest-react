@@ -1,0 +1,24 @@
+{
+  "name": "code",
+  "version": "1.0.0",
+  "description": "nestjs+reactjs+react-native",
+  "main": "index.js",
+  "scripts": {
+    "install": "",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev" : "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix web\" \"npm run dev --prefix mobile\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dezaikhongsai/nest-react.git"
+  },
+  "author": "Nguyễn Tuấn Anh",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dezaikhongsai/nest-react/issues"
+  },
+  "homepage": "https://github.com/dezaikhongsai/nest-react#readme",
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}

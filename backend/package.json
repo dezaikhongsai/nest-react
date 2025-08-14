@@ -9,7 +9,7 @@
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
-    "dev": "cross-env NODE_ENV=development nodemon",
+    "dev": "docker-compose up -d && cross-env NODE_ENV=development nodemon",
     "db:migrate": "npx prisma migrate dev --name init",
     "db:deploy": "npm run db:migrate && npx prisma migrate deploy",
     "start:debug": "nest start --debug --watch",
