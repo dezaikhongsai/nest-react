@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String        @id @default(uuid())
+  username    String        @unique
+  password    String
+  email       String        @unique
+  name        String
+  role        String        @default("USER")
+  isActive    Boolean       @default(false)
+  hashRT      String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  Wallet      Wallet[]
+  Assistant   Assistant[]
+  Transaction Transaction[]
+
+  @@map("users")
+}
+
+model Wallet {
+  id          String        @id @default(uuid())
+  name        String
+  createdBy   User          @relation(fields: [userId], references: [id])
+  userId      String
+  createdAt   DateTime      @default(now())
+  upddateAt   DateTime      @updatedAt
+  Transaction Transaction[]
+  Assistant   Assistant[]
+
+  @@map("wallets")
+}
+
+model Transaction {
+  id       String   @id @default(uuid())
+  type     String
+  money    BigInt   @default(0)
+  wallet   Wallet   @relation(fields: [walletId], references: [id])
+  walletId String
+  createBy User     @relation(fields: [userId], references: [id])
+  userId   String
+  createAt DateTime @default(now())
+
+  @@map("transactions")
+}
+
+model Assistant {
+  id       String @id @default(uuid())
+  user     User   @relation(fields: [userId], references: [id])
+  userId   String
+  wallet   Wallet @relation(fields: [walletId], references: [id])
+  walletId String
+
+  @@map("assistants")
+}

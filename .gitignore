@@ -1,0 +1,45 @@
+# Node.js
+node_modules/
+dist/
+build/
+.env
+.env.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs
+logs/
+*.log
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+Thumbs.db
+ehthumbs.db
+
+# Docker
+*.local
+
+# Prisma
+prisma/migrations/
+
+# Redis (nếu có file dump)
+dump.rdb
+
+# Ollama/model AI (nếu sinh file model lớn)
+*.bin
+*.ckpt
+
+# Submodules (nếu không muốn track file git riêng của submodule)
+backend/.git
+web/.git
